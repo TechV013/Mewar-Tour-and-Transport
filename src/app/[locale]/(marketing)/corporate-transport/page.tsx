@@ -6,6 +6,7 @@ import { BookingSection } from "@/components/shared/booking-section";
 import { CheckList } from "@/components/shared/check-list";
 import { PageHero } from "@/components/shared/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { Tile, TileBody, TileTitle } from "@/components/shared/tile";
 import type { Locale } from "@/i18n/routing";
 import { corporateIncludes, corporateItems } from "@/lib/constants";
 import { createPageMetadata } from "@/lib/page-metadata";
@@ -47,6 +48,7 @@ function CorporateTransportContent() {
         primary={{ label: t("common.requestQuotation"), href: "#booking" }}
         icon="briefcase"
         imageAlt={t("pages.corporate.title")}
+        imageSrc="/images/fleet-vehicle-extra.jpeg"
       />
 
       <section className="section-pad bg-white">
@@ -76,12 +78,13 @@ function CorporateTransportContent() {
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {corporateItems.map((item) => (
-              <div
-                key={item}
-                className="rounded-lg border border-navy/10 bg-white p-5 text-sm font-medium text-navy"
-              >
-                {t(item)}
-              </div>
+              <Tile key={item} compact>
+                <TileBody className="p-5">
+                  <TileTitle className="text-sm font-medium">
+                    {t(item)}
+                  </TileTitle>
+                </TileBody>
+              </Tile>
             ))}
           </div>
         </div>

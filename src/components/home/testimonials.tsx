@@ -20,7 +20,7 @@ export function Testimonials() {
           <h3 className="mt-5 font-heading text-lg font-semibold text-navy">
             {t("emptyTitle")}
           </h3>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-navy/60">
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-navy/70">
             {t("emptyBody")}
           </p>
         </div>

@@ -6,8 +6,9 @@ import { AppButton } from "@/components/shared/app-button";
 import { MediaFrame } from "@/components/shared/media-frame";
 import { PageHero } from "@/components/shared/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { Tile, TileBody, TileText, TileTitle } from "@/components/shared/tile";
 import type { Locale } from "@/i18n/routing";
-import { fleetCategories } from "@/lib/constants";
+import { fleetCategories, fleetGalleryImages } from "@/lib/constants";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export async function generateMetadata({
@@ -47,6 +48,7 @@ function FleetContent() {
         primary={{ label: t("hero.primaryCta"), href: "/#booking" }}
         icon="suv"
         imageAlt={t("pages.fleet.title")}
+        imageSrc="/images/fleet-mini-bus-2.jpeg"
       />
 
       <section className="section-pad bg-white">
@@ -57,22 +59,19 @@ function FleetContent() {
             subtitle={t("pages.fleet.introBody")}
           />
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {fleetCategories.map((item) => (
-              <article
-                key={item.key}
-                className="overflow-hidden rounded-xl border border-navy/10 bg-white"
-              >
+              <Tile key={item.key}>
                 <MediaFrame
+                  src={item.image || undefined}
                   icon={item.icon}
                   alt={t(item.key)}
+                  aspect="aspect-[16/10]"
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
-                <div className="p-5">
-                  <h2 className="font-heading text-lg font-semibold text-navy">
-                    {t(item.key)}
-                  </h2>
-                  <div className="mt-4 flex flex-wrap gap-4 text-xs text-navy/60">
+                <TileBody className="p-5">
+                  <TileTitle>{t(item.key)}</TileTitle>
+                  <TileText className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-navy/70">
                     <span className="inline-flex items-center gap-1.5">
                       <Users className="size-3.5 text-gold" aria-hidden="true" />
                       {t("fleet.seats")}: {item.seats}
@@ -81,13 +80,13 @@ function FleetContent() {
                       <Luggage className="size-3.5 text-gold" aria-hidden="true" />
                       {t("fleet.luggage")}: {item.luggage}
                     </span>
-                  </div>
-                </div>
-              </article>
+                  </TileText>
+                </TileBody>
+              </Tile>
             ))}
           </div>
 
-          <p className="mt-6 text-xs text-navy/50">{t("common.sampleData")}</p>
+          <p className="mt-6 text-xs text-navy/70">{t("common.sampleData")}</p>
 
           <div className="mt-8 rounded-lg border border-gold/30 bg-gold/5 p-5">
             <p className="text-sm leading-relaxed text-navy/70">
@@ -103,6 +102,31 @@ function FleetContent() {
               {t("fleet.viewAll")}
             </AppButton>
           </div>
+        </div>
+      </section>
+
+      <section className="section-pad bg-ivory">
+        <div className="container-site">
+          <SectionHeading
+            eyebrow={t("fleet.galleryEyebrow")}
+            title={t("fleet.galleryTitle")}
+            subtitle={t("fleet.galleryBody")}
+          />
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {fleetGalleryImages.map((image) => (
+              <Tile key={image}>
+                <MediaFrame
+                  src={image}
+                  alt={t("fleet.galleryAlt")}
+                  aspect="aspect-[4/3]"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                />
+              </Tile>
+            ))}
+          </div>
+
+          <p className="mt-6 text-xs text-navy/70">{t("common.sampleData")}</p>
         </div>
       </section>
     </>

@@ -23,7 +23,7 @@ export function LanguageSwitcher({ compact = false }: { compact?: boolean }) {
       aria-label={t("languageLabel")}
     >
       {!compact ? (
-        <Globe2 className="ml-1.5 size-4 text-navy/60" aria-hidden="true" />
+        <Globe2 className="ml-1.5 size-4 text-navy/70" aria-hidden="true" />
       ) : null}
       {options.map((option) => (
         <button

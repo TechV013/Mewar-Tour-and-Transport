@@ -7,6 +7,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { Tile, TileBody, TileIcon, TileText, TileTitle } from "@/components/shared/tile";
 
 const items: { key: string; Icon: LucideIcon }[] = [
   { key: "trust.items.fleet", Icon: CarFront },
@@ -19,7 +20,7 @@ export function TrustHighlights() {
   const t = useTranslations();
 
   return (
-    <section className="section-pad bg-white">
+    <section className="section-pad bg-ivory">
       <div className="container-site">
         <SectionHeading
           eyebrow={t("trust.eyebrow")}
@@ -28,20 +29,17 @@ export function TrustHighlights() {
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {items.map(({ key, Icon }) => (
-            <div
-              key={key}
-              className="group rounded-lg border border-navy/10 bg-white p-6 transition-colors hover:border-gold/50 hover:bg-ivory"
-            >
-              <div className="flex size-11 items-center justify-center rounded-md bg-ivory text-navy transition-colors group-hover:bg-navy group-hover:text-gold">
-                <Icon className="size-5" strokeWidth={1.6} aria-hidden="true" />
-              </div>
-              <h3 className="mt-5 font-heading text-base font-semibold text-navy">
-                {t(`${key}.title`)}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-navy/60">
-                {t(`${key}.description`)}
-              </p>
-            </div>
+            <Tile key={key} compact interactive={false}>
+              <TileBody className="p-6">
+                <TileIcon icon={Icon} />
+                <TileTitle className="mt-5 text-base">
+                  {t(`${key}.title`)}
+                </TileTitle>
+                <TileText className="mt-2 text-sm">
+                  {t(`${key}.description`)}
+                </TileText>
+              </TileBody>
+            </Tile>
           ))}
         </div>
       </div>

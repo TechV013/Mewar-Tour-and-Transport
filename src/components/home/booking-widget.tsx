@@ -24,7 +24,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const inputClass =
-  "h-12 w-full rounded-lg border border-navy/15 bg-white px-3.5 text-sm text-navy shadow-[inset_0_1px_2px_rgba(18,38,61,0.04)] outline-none transition placeholder:text-navy/40 focus-visible:border-gold focus-visible:ring-4 focus-visible:ring-gold/15 aria-[invalid=true]:border-destructive";
+  "h-12 w-full rounded-lg border border-navy/15 bg-white px-3.5 text-sm text-navy shadow-[inset_0_1px_2px_rgba(18,38,61,0.04)] outline-none transition placeholder:text-navy/70 focus-visible:border-gold focus-visible:ring-4 focus-visible:ring-gold/15 aria-[invalid=true]:border-destructive";
 
 type Schemas = ReturnType<typeof createEnquirySchemas>;
 
@@ -87,7 +87,7 @@ function Field({
     <div className={cn("space-y-1.5", className)}>
       <label htmlFor={id} className="block text-xs font-semibold text-navy/80">
         {label}
-        {required ? <span className="ml-0.5 text-gold">*</span> : null}
+        {required ? <span className="ml-0.5 text-gold-ink">*</span> : null}
       </label>
       {children}
       {error ? (
@@ -159,7 +159,7 @@ function StepIndicator({
                 "inline-flex size-6 items-center justify-center rounded-full text-[11px] font-bold transition-colors",
                 active && "bg-navy text-white",
                 complete && "bg-gold text-navy",
-                !active && !complete && "border border-navy/20 text-navy/40",
+                !active && !complete && "border border-navy/20 text-navy/70",
               )}
               aria-hidden="true"
             >
@@ -168,7 +168,7 @@ function StepIndicator({
             <span
               className={cn(
                 "text-xs font-semibold",
-                active ? "text-navy" : "text-navy/45",
+                active ? "text-navy" : "text-navy/70",
               )}
             >
               {item.label}
@@ -331,7 +331,7 @@ function EnquirySuccess({
               {state.reference}
             </span>
           </p>
-          <p className="mt-1 text-xs text-navy/50">
+          <p className="mt-1 text-xs text-navy/70">
             {t("booking.success.note")}
           </p>
         </div>
@@ -512,7 +512,7 @@ function TaxiForm({ schemas }: { schemas: Schemas }) {
 
         {step === "details" ? (
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-navy/50">{t("booking.continueNote")}</p>
+            <p className="text-xs text-navy/70">{t("booking.continueNote")}</p>
             <AppButton
               type="button"
               variant="primary"
@@ -764,7 +764,7 @@ function BusForm({ schemas }: { schemas: Schemas }) {
 
         {step === "details" ? (
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-navy/50">{t("booking.continueNote")}</p>
+            <p className="text-xs text-navy/70">{t("booking.continueNote")}</p>
             <AppButton
               type="button"
               variant="primary"
@@ -1019,7 +1019,7 @@ function CarForm({ schemas }: { schemas: Schemas }) {
 
         {step === "details" ? (
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-navy/50">{t("booking.continueNote")}</p>
+            <p className="text-xs text-navy/70">{t("booking.continueNote")}</p>
             <AppButton
               type="button"
               variant="primary"
@@ -1102,9 +1102,9 @@ export function BookingWidget({
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/70 bg-white shadow-[0_30px_90px_-35px_rgba(6,16,30,0.75)] ring-1 ring-navy/5">
+    <div className="overflow-hidden rounded-xl border border-white/10 bg-white shadow-[0_38px_90px_-52px_rgba(6,16,30,0.75)] ring-1 ring-navy/5">
       <Tabs defaultValue={initialTab} className="w-full">
-        <div className="border-b border-navy/10 bg-gradient-to-br from-white via-white to-ivory/70 px-5 py-5 sm:px-8 sm:py-6">
+        <div className="border-b border-navy/10 bg-gradient-to-br from-white via-white to-ivory/60 px-5 py-6 sm:px-8 sm:py-7">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8a662b]">
             <ShieldCheck className="size-3" aria-hidden="true" />
             {t("badge")}
@@ -1112,7 +1112,7 @@ export function BookingWidget({
           <h2 className="mt-3 font-heading text-2xl font-semibold text-navy sm:text-[28px]">
             {t("title")}
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-navy/60">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-navy/70">
             {t("subtitle")}
           </p>
 
@@ -1147,7 +1147,7 @@ export function BookingWidget({
         </div>
       </Tabs>
 
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-navy/10 bg-ivory/70 px-5 py-3 text-xs text-navy/60 sm:px-8">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-navy/10 bg-ivory/70 px-5 py-3 text-xs text-navy/70 sm:px-8">
         <span className="inline-flex items-center gap-1.5">
           <CheckCircle2 className="size-3.5 text-gold" aria-hidden="true" />
           {t("assurance.noPayment")}

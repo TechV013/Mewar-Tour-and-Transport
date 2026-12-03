@@ -45,6 +45,7 @@ function CarRentalsContent() {
         primary={{ label: t("hero.primaryCta"), href: "#booking" }}
         icon="chauffeur"
         imageAlt={t("pages.car.title")}
+        imageSrc="/images/service-car-rental.jpeg"
       />
 
       <section className="section-pad bg-white">
@@ -62,6 +63,7 @@ function CarRentalsContent() {
               description={t("services.items.chauffeur.description")}
               ctaLabel={t("services.items.chauffeur.cta")}
               imageAlt={t("pages.car.withDriverTitle")}
+              imageSrc="/images/service-car-rental.jpeg"
             />
             <LinkCard
               href="/car-rentals/self-drive"

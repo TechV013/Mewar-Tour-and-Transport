@@ -68,7 +68,7 @@ export function SiteFooter() {
                 </a>
               ) : null}
               {!business.phone && !business.whatsapp && !business.email ? (
-                <p className="text-xs text-white/45">
+                <p className="text-xs text-white/65">
                   {t("footer.detailsPending")}
                 </p>
               ) : null}
@@ -90,7 +90,7 @@ export function SiteFooter() {
                 ))}
               </div>
             ) : (
-              <p className="mt-6 text-xs text-white/45">
+              <p className="mt-6 text-xs text-white/65">
                 {t("footer.detailsPending")}
               </p>
             )}
@@ -143,11 +143,11 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-white/45">
+          <p className="text-xs text-white/65">
             © {new Date().getFullYear()} {business.name}. {t("footer.copyright")}
           </p>
           <div className="flex items-center gap-3">
-            <span className="text-xs text-white/45">{t("footer.language")}</span>
+            <span className="text-xs text-white/65">{t("footer.language")}</span>
             <div className="[&_div]:border-white/20 [&_div]:bg-transparent [&_button]:text-white/70 [&_button[data-pressed=true]]:bg-gold [&_button[data-pressed=true]]:text-navy">
               <LanguageSwitcher compact />
             </div>

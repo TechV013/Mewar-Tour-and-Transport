@@ -12,7 +12,7 @@ import { business, telHref, whatsappHref } from "@/lib/constants";
 import { createEnquirySchemas } from "@/lib/validations/enquiry";
 
 const inputClass =
-  "h-11 w-full rounded-md border border-input bg-white px-3 text-sm text-navy outline-none transition-colors placeholder:text-navy/40 focus-visible:border-gold focus-visible:ring-2 focus-visible:ring-gold/25 aria-[invalid=true]:border-destructive";
+  "h-11 w-full rounded-md border border-input bg-white px-3 text-sm text-navy outline-none transition-colors placeholder:text-navy/50 focus-visible:border-gold focus-visible:ring-2 focus-visible:ring-gold/25 aria-[invalid=true]:border-destructive";
 
 export function ContactCta({ showHeading = true }: { showHeading?: boolean }) {
   const t = useTranslations();
@@ -33,7 +33,7 @@ export function ContactCta({ showHeading = true }: { showHeading?: boolean }) {
   const whatsappLink = whatsappHref(business.whatsapp) || "/contact-us";
 
   return (
-    <section className="section-pad bg-white">
+    <section className="section-pad bg-navy text-white">
       <div className="container-site grid gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
           {showHeading ? (
@@ -41,6 +41,7 @@ export function ContactCta({ showHeading = true }: { showHeading?: boolean }) {
               eyebrow={t("contact.eyebrow")}
               title={t("contact.title")}
               subtitle={t("contact.description")}
+              tone="light"
             />
           ) : null}
 
@@ -49,54 +50,54 @@ export function ContactCta({ showHeading = true }: { showHeading?: boolean }) {
               href={whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-start gap-4 rounded-lg border border-navy/10 p-5 transition-colors hover:border-gold/50"
+              className="group flex items-start gap-4 rounded-lg border border-white/15 bg-white/5 p-5 transition-colors hover:border-gold/40"
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-ivory text-navy">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-white/10 text-gold">
                 <MessageCircle className="size-5" aria-hidden="true" />
               </span>
               <span>
-                <span className="block font-heading font-semibold text-navy">
+                <span className="block font-heading font-semibold text-white">
                   {t("contact.whatsappTitle")}
                 </span>
-                <span className="mt-1 block text-sm text-navy/60">
+                <span className="mt-1 block text-sm text-white/65">
                   {business.whatsapp || t("contact.whatsappBody")}
                 </span>
               </span>
-              <ArrowRight className="ml-auto mt-2 size-4 text-navy/40 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              <ArrowRight className="ml-auto mt-2 size-4 text-white/40 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </a>
 
             <a
               href={phoneLink}
-              className="group flex items-start gap-4 rounded-lg border border-navy/10 p-5 transition-colors hover:border-gold/50"
+              className="group flex items-start gap-4 rounded-lg border border-white/15 bg-white/5 p-5 transition-colors hover:border-gold/40"
             >
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-ivory text-navy">
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-white/10 text-gold">
                 <Phone className="size-5" aria-hidden="true" />
               </span>
               <span>
-                <span className="block font-heading font-semibold text-navy">
+                <span className="block font-heading font-semibold text-white">
                   {t("contact.phoneTitle")}
                 </span>
-                <span className="mt-1 block text-sm text-navy/60">
+                <span className="mt-1 block text-sm text-white/65">
                   {business.phone || t("contact.phoneBody")}
                 </span>
               </span>
-              <ArrowRight className="ml-auto mt-2 size-4 text-navy/40 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              <ArrowRight className="ml-auto mt-2 size-4 text-white/40 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </a>
           </div>
 
-          <AppButton href="/#booking" variant="primary" size="lg" className="mt-8">
+          <AppButton href="/#booking" variant="gold" size="lg" className="mt-8">
             <Mail className="size-4" aria-hidden="true" />
             {t("contact.requestQuotation")}
           </AppButton>
         </div>
 
-        <div className="rounded-xl border border-navy/10 bg-ivory p-6 sm:p-8">
+        <div className="rounded-xl border border-white/15 bg-white p-6 text-navy sm:p-8">
           <h3 className="font-heading text-xl font-semibold text-navy">
             {t("contact.formTitle")}
           </h3>
 
           {sent ? (
-            <div className="mt-6 flex gap-3 rounded-md border border-gold/40 bg-white p-5">
+            <div className="mt-6 flex gap-3 rounded-md border border-gold/40 bg-ivory p-5">
               <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[#1d7a55]" aria-hidden="true" />
               <p className="text-sm text-navy/75">{t("contact.success")}</p>
             </div>

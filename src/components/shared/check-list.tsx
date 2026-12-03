@@ -21,8 +21,8 @@ export async function CheckList({
     >
       {items.map((item) => (
         <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-navy/75">
-          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-gold/15 text-[#8a662b]">
-            <Check className="size-3" strokeWidth={2.5} aria-hidden="true" />
+          <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-gold/15 text-[#8a662b]">
+            <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
           </span>
           <span>{t(item)}</span>
         </li>

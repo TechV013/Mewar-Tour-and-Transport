@@ -1,8 +1,14 @@
 import { useTranslations } from "next-intl";
-import { ClipboardList, MessageSquareText, BadgeCheck, CarFront } from "lucide-react";
-import { processSteps } from "@/lib/constants";
-import { SectionHeading } from "@/components/shared/section-heading";
+import {
+  ClipboardList,
+  MessageSquareText,
+  BadgeCheck,
+  CarFront,
+} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { SectionHeading } from "@/components/shared/section-heading";
+import { Tile, TileBody, TileTitle } from "@/components/shared/tile";
+import { processSteps } from "@/lib/constants";
 
 const icons: LucideIcon[] = [
   ClipboardList,
@@ -15,38 +21,32 @@ export function HowItWorks() {
   const t = useTranslations();
 
   return (
-    <section className="section-pad bg-ivory">
+    <section className="section-pad bg-white">
       <div className="container-site">
         <SectionHeading
           eyebrow={t("process.eyebrow")}
           title={t("process.title")}
           align="center"
         />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {processSteps.map((step, index) => {
             const Icon = icons[index];
             return (
-              <div key={step} className="relative text-center">
-                {index < processSteps.length - 1 ? (
-                  <span
-                    className="absolute left-[calc(50%+3rem)] top-6 hidden w-[calc(100%-6rem)] border-t border-dashed border-navy/15 lg:block"
-                    aria-hidden="true"
-                  />
-                ) : null}
-                <div className="relative mx-auto flex size-12 items-center justify-center rounded-full border border-gold/40 bg-white text-navy">
-                  <Icon className="size-5" strokeWidth={1.6} aria-hidden="true" />
-                  <span className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full bg-navy text-[11px] font-bold text-white">
-                    {index + 1}
-                  </span>
-                </div>
-                <p className="mt-5 font-heading text-base font-semibold text-navy">
-                  {t(step)}
-                </p>
-              </div>
+              <Tile key={step} compact tone="ivory">
+                <TileBody className="items-center p-6 text-center">
+                  <div className="relative flex size-12 items-center justify-center rounded-full border border-gold/40 bg-white text-navy">
+                    <Icon className="size-5" strokeWidth={1.6} aria-hidden="true" />
+                    <span className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full bg-navy text-[11px] font-bold text-white">
+                      {index + 1}
+                    </span>
+                  </div>
+                  <TileTitle className="mt-5 text-base">{t(step)}</TileTitle>
+                </TileBody>
+              </Tile>
             );
           })}
         </div>
-        <p className="mt-10 text-center text-xs text-navy/50">
+        <p className="mt-8 text-center text-xs text-navy/70">
           {t("process.note")}
         </p>
       </div>

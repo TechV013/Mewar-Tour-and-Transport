@@ -64,13 +64,12 @@ export function SiteHeader() {
         <div className="container-site flex h-[72px] items-center justify-between gap-4">
           <Link
             href="/"
-            aria-label={business.name}
             className="flex shrink-0 flex-col leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
           >
             <span className="font-heading text-xl font-bold tracking-tight text-navy sm:text-[22px]">
               MEWAR
             </span>
-            <span className="mt-1 text-[8px] font-semibold uppercase tracking-[0.28em] text-gold sm:text-[9px]">
+            <span className="mt-1 text-[8px] font-semibold uppercase tracking-[0.28em] text-gold-ink sm:text-[9px]">
               Tour and Transport
             </span>
           </Link>

@@ -47,6 +47,7 @@ function TaxiServicesContent() {
         primary={{ label: t("hero.primaryCta"), href: "#booking" }}
         icon="taxi"
         imageAlt={t("pages.taxi.title")}
+        imageSrc="/images/service-taxi.jpeg"
       />
 
       <section className="section-pad bg-white">

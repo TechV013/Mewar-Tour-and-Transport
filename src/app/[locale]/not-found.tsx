@@ -11,7 +11,7 @@ export default function NotFound() {
         <h1 className="mt-4 font-heading text-2xl font-semibold text-navy">
           {t("legal.pageTitle")}
         </h1>
-        <p className="mt-3 text-sm text-navy/60">{t("legal.pageBody")}</p>
+        <p className="mt-3 text-sm text-navy/70">{t("legal.pageBody")}</p>
         <AppButton href="/" variant="primary" size="md" className="mt-7">
           {t("nav.home")}
         </AppButton>

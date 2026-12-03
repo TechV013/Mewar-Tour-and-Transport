@@ -1,30 +1,31 @@
 import { useTranslations } from "next-intl";
-import { Check } from "lucide-react";
-import { whyItems } from "@/lib/constants";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { Tile, TileBody, TileText } from "@/components/shared/tile";
+import { whyItems } from "@/lib/constants";
 
 export function WhyChooseUs() {
   const t = useTranslations();
 
   return (
-    <section className="section-pad bg-white">
+    <section className="section-pad bg-ivory">
       <div className="container-site">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <SectionHeading
             eyebrow={t("why.eyebrow")}
             title={t("why.title")}
           />
-          <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2">
             {whyItems.map((item, index) => (
-              <div key={item} className="flex items-start gap-3">
-                <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-gold-soft font-heading text-[11px] font-bold text-navy">
-                  {index + 1}
-                </span>
-                <p className="flex flex-1 items-center gap-2 border-b border-navy/10 pb-4 text-sm leading-relaxed text-navy/80">
-                  <Check className="size-4 shrink-0 text-gold" aria-hidden="true" />
-                  {t(item)}
-                </p>
-              </div>
+              <Tile key={item} compact tone="white">
+                <TileBody className="flex-row items-start gap-4 p-5">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gold-soft font-heading text-[11px] font-bold text-navy">
+                    {index + 1}
+                  </span>
+                  <TileText className="flex-1 text-sm text-navy/80">
+                    {t(item)}
+                  </TileText>
+                </TileBody>
+              </Tile>
             ))}
           </div>
         </div>

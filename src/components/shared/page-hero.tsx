@@ -35,17 +35,17 @@ export function PageHero({
     <section className={cn("relative overflow-hidden bg-navy text-white", className)}>
       <div className="hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
       <div className="container-site relative grid gap-10 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:py-20">
-        <div>
+        <div className="max-w-2xl">
           <div className="flex items-center gap-3">
             <span className="h-px w-8 bg-gold" aria-hidden="true" />
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
               {eyebrow}
             </p>
           </div>
-          <h1 className="mt-5 text-balance text-4xl font-semibold leading-tight sm:text-5xl lg:text-[3.4rem]">
+          <h1 className="mt-5 text-balance font-heading text-[2.5rem] font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]">
             {title}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
             {subtitle}
           </p>
           {primary || secondary ? (
@@ -67,9 +67,9 @@ export function PageHero({
           src={imageSrc}
           alt={imageAlt}
           icon={icon}
-          aspect="aspect-[5/4]"
+          aspect="aspect-[4/3]"
           sizes="(max-width: 1024px) 100vw, 45vw"
-          className="rounded-xl border border-white/10 shadow-[0_40px_100px_-50px_rgba(0,0,0,0.9)]"
+          className="rounded-xl border border-white/15 shadow-[0_40px_100px_-55px_rgba(0,0,0,0.9)]"
           priority
         />
       </div>

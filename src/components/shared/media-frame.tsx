@@ -80,7 +80,7 @@ export function MediaFrame({
           <div className="rounded-full border border-gold/40 bg-white/5 p-6">
             <Icon className="size-12 text-gold/80 sm:size-14" strokeWidth={1.2} />
           </div>
-          <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/45">
+          <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-white/65">
             {t("photoPending")}
           </span>
         </div>

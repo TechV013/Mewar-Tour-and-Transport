@@ -9,8 +9,9 @@ import {
   Users,
   type LucideIcon,
 } from "lucide-react";
-import { requirements } from "@/lib/constants";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { Tile, TileBody, TileIcon, TileTitle } from "@/components/shared/tile";
+import { requirements } from "@/lib/constants";
 
 const iconMap: Record<string, LucideIcon> = {
   users: Users,
@@ -25,7 +26,7 @@ export function TravelRequirements() {
   const t = useTranslations();
 
   return (
-    <section className="section-pad bg-ivory">
+    <section className="section-pad bg-white">
       <div className="container-site">
         <SectionHeading
           eyebrow={t("requirements.eyebrow")}
@@ -35,17 +36,12 @@ export function TravelRequirements() {
           {requirements.map((item) => {
             const Icon = iconMap[item.icon] ?? BusFront;
             return (
-              <div
-                key={item.key}
-                className="flex items-center gap-4 rounded-lg border border-navy/10 bg-white px-5 py-5"
-              >
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ivory text-navy">
-                  <Icon className="size-5" strokeWidth={1.5} aria-hidden="true" />
-                </div>
-                <h3 className="font-heading text-base font-semibold text-navy">
-                  {t(item.key)}
-                </h3>
-              </div>
+              <Tile key={item.key} compact>
+                <TileBody className="flex-row items-center gap-4 p-5">
+                  <TileIcon icon={Icon} size="sm" className="bg-white" />
+                  <TileTitle className="text-base">{t(item.key)}</TileTitle>
+                </TileBody>
+              </Tile>
             );
           })}
         </div>

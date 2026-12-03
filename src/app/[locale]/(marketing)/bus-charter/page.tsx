@@ -5,6 +5,7 @@ import { BookingSection } from "@/components/shared/booking-section";
 import { CheckList } from "@/components/shared/check-list";
 import { PageHero } from "@/components/shared/page-hero";
 import { SectionHeading } from "@/components/shared/section-heading";
+import { Tile, TileBody, TileTitle } from "@/components/shared/tile";
 import type { Locale } from "@/i18n/routing";
 import { busIncludes, requirements } from "@/lib/constants";
 import { createPageMetadata } from "@/lib/page-metadata";
@@ -46,6 +47,7 @@ function BusCharterContent() {
         primary={{ label: t("hero.primaryCta"), href: "#booking" }}
         icon="bus"
         imageAlt={t("pages.bus.title")}
+        imageSrc="/images/fleet-bus-1.jpeg"
       />
 
       <section className="section-pad bg-white">
@@ -75,12 +77,13 @@ function BusCharterContent() {
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {requirements.map((item) => (
-              <div
-                key={item.key}
-                className="rounded-lg border border-navy/10 bg-white p-5 text-sm font-medium text-navy"
-              >
-                {t(item.key)}
-              </div>
+              <Tile key={item.key} compact>
+                <TileBody className="p-5">
+                  <TileTitle className="text-sm font-medium">
+                    {t(item.key)}
+                  </TileTitle>
+                </TileBody>
+              </Tile>
             ))}
           </div>
         </div>

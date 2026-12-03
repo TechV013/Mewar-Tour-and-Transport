@@ -44,6 +44,7 @@ export const serviceItems = [
     descriptionKey: "services.items.taxi.description",
     ctaKey: "services.items.taxi.cta",
     icon: "taxi",
+    image: "/images/service-taxi.jpeg",
   },
   {
     href: "/bus-charter",
@@ -51,6 +52,7 @@ export const serviceItems = [
     descriptionKey: "services.items.bus.description",
     ctaKey: "services.items.bus.cta",
     icon: "bus",
+    image: "/images/fleet-bus-1.jpeg",
   },
   {
     href: "/car-rentals/with-driver",
@@ -58,6 +60,7 @@ export const serviceItems = [
     descriptionKey: "services.items.chauffeur.description",
     ctaKey: "services.items.chauffeur.cta",
     icon: "chauffeur",
+    image: "/images/service-car-rental.jpeg",
   },
   {
     href: "/car-rentals/self-drive",
@@ -65,6 +68,7 @@ export const serviceItems = [
     descriptionKey: "services.items.selfDrive.description",
     ctaKey: "services.items.selfDrive.cta",
     icon: "selfDrive",
+    image: "",
   },
 ] as const;
 
@@ -173,22 +177,65 @@ export const corporateIncludes = [
 ] as const;
 
 export const fleetCategories = [
-  { key: "fleet.categories.sedan", icon: "sedan", seats: "4", luggage: "2" },
-  { key: "fleet.categories.suv", icon: "suv", seats: "6", luggage: "3" },
-  { key: "fleet.categories.muv", icon: "muv", seats: "7", luggage: "3" },
+  {
+    key: "fleet.categories.sedan",
+    icon: "sedan",
+    seats: "4",
+    luggage: "2",
+    image: "",
+  },
+  {
+    key: "fleet.categories.suv",
+    icon: "suv",
+    seats: "6",
+    luggage: "3",
+    image: "",
+  },
+  {
+    key: "fleet.categories.muv",
+    icon: "muv",
+    seats: "7",
+    luggage: "3",
+    image: "",
+  },
   {
     key: "fleet.categories.tempoTraveller",
     icon: "tempo",
     seats: "9–12",
     luggage: "4",
+    image: "/images/fleet-tempo-traveller.jpeg",
   },
-  { key: "fleet.categories.miniBus", icon: "miniBus", seats: "16–25", luggage: "6" },
+  {
+    key: "fleet.categories.miniBus",
+    icon: "miniBus",
+    seats: "16–25",
+    luggage: "6",
+    image: "/images/fleet-mini-bus-1.jpeg",
+  },
   {
     key: "fleet.categories.luxuryBus",
     icon: "luxuryBus",
     seats: "30–45",
     luggage: "10",
+    image: "/images/fleet-bus-3.jpeg",
   },
+] as const;
+
+/**
+ * Real fleet photography used in the gallery. Captions stay generic until each
+ * photograph is matched to a verified vehicle model.
+ */
+export const fleetGalleryImages = [
+  "/images/fleet-bus-1.jpeg",
+  "/images/fleet-bus-2.jpeg",
+  "/images/fleet-bus-3.jpeg",
+  "/images/fleet-mini-bus-1.jpeg",
+  "/images/fleet-mini-bus-2.jpeg",
+  "/images/fleet-tempo-traveller.jpeg",
+  "/images/fleet-vehicle-extra.jpeg",
+  "/images/hero-fleet.jpeg",
+  "/images/service-car-rental.jpeg",
+  "/images/service-taxi.jpeg",
 ] as const;
 
 export const requirements = [

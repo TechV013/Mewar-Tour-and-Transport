@@ -54,7 +54,7 @@
     "primaryCta": "Book Your Ride",
     "secondaryCta": "Explore Our Fleet",
     "note": "Every booking is confirmed only after availability is checked.",
-    "artAlt": "Premium vehicle on a Rajasthan road in golden-hour light"
+    "artAlt": "A Mewar fleet vehicle on the road"
   },
   "booking": {
     "title": "Plan your journey",
@@ -234,7 +234,7 @@
   "fleet": {
     "eyebrow": "Our fleet",
     "title": "The right vehicle for every group",
-    "subtitle": "Browse the categories we arrange. Final vehicle details, images and availability are published as they are verified.",
+    "subtitle": "Browse the categories we arrange. Final vehicle details and availability are published as they are verified.",
     "categories": {
       "sedan": "Sedan",
       "suv": "SUV",
@@ -247,7 +247,11 @@
     "luggage": "Luggage",
     "ac": "AC",
     "viewAll": "View our fleet",
-    "specs": "Specifications will be published with verified vehicle details."
+    "specs": "Specifications will be published with verified vehicle details.",
+    "galleryEyebrow": "Vehicle gallery",
+    "galleryTitle": "See the vehicles behind the journeys",
+    "galleryBody": "A selection of vehicles from our fleet. Final specifications and availability are confirmed on enquiry.",
+    "galleryAlt": "Vehicle from the Mewar fleet"
   },
   "requirements": {
     "eyebrow": "Popular travel requirements",

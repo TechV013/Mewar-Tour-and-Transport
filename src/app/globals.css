@@ -28,6 +28,7 @@
   --color-ivory: var(--ivory);
   --color-graphite: var(--graphite);
   --color-gold-soft: var(--gold-soft);
+  --color-gold-ink: var(--gold-ink);
   --color-navy-soft: var(--navy-soft);
   --font-sans: var(--font-body);
   --font-heading: var(--font-heading);
@@ -46,6 +47,7 @@
   --navy-soft: #1c3552;
   --gold: #d6b16d;
   --gold-soft: #f0e2c4;
+  --gold-ink: #8a662b;
   --ivory: #f5f3ee;
   --graphite: #343a40;
 
