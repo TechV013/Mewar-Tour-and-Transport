@@ -27,6 +27,7 @@ export const envFields = {
     .default("development"),
   DATABASE_URL: optionalValue(postgresUrl),
   ENQUIRY_DATA_FILE: optionalValue(trimmed),
+  AVAILABILITY_DATA_FILE: optionalValue(trimmed),
   ADMIN_TOKEN: optionalValue(secret),
   ADMIN_SESSION_SECRET: optionalValue(secret),
   ADMIN_COOKIE_SECURE: optionalValue(z.enum(["true", "false"])),

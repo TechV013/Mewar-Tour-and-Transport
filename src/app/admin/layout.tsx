@@ -20,9 +20,26 @@ export default function AdminLayout({
             <Link href="/admin" className="font-heading text-lg font-semibold tracking-wide">
               MTT <span className="text-gold">Admin</span>
             </Link>
-            <Link href="/en" className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline">
-              View public site
-            </Link>
+            <div className="flex flex-wrap items-center gap-5">
+              <Link
+                href="/admin"
+                className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline"
+              >
+                Enquiries
+              </Link>
+              <Link
+                href="/admin/availability"
+                className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline"
+              >
+                Availability
+              </Link>
+              <Link
+                href="/en"
+                className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline"
+              >
+                View public site
+              </Link>
+            </div>
           </div>
         </header>
         <main className="container-site py-10">{children}</main>

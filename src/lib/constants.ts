@@ -43,6 +43,7 @@ export const serviceItems = [
     titleKey: "services.items.taxi.title",
     descriptionKey: "services.items.taxi.description",
     ctaKey: "services.items.taxi.cta",
+    availabilityKey: "service.taxi",
     icon: "taxi",
     image: "/images/service-taxi.jpeg",
   },
@@ -51,6 +52,7 @@ export const serviceItems = [
     titleKey: "services.items.bus.title",
     descriptionKey: "services.items.bus.description",
     ctaKey: "services.items.bus.cta",
+    availabilityKey: "service.bus",
     icon: "bus",
     image: "/images/fleet-bus-1.jpeg",
   },
@@ -59,6 +61,7 @@ export const serviceItems = [
     titleKey: "services.items.chauffeur.title",
     descriptionKey: "services.items.chauffeur.description",
     ctaKey: "services.items.chauffeur.cta",
+    availabilityKey: "service.chauffeur",
     icon: "chauffeur",
     image: "/images/service-car-rental.jpeg",
   },
@@ -67,6 +70,7 @@ export const serviceItems = [
     titleKey: "services.items.selfDrive.title",
     descriptionKey: "services.items.selfDrive.description",
     ctaKey: "services.items.selfDrive.cta",
+    availabilityKey: "service.selfDrive",
     icon: "selfDrive",
     image: "",
   },
@@ -179,6 +183,7 @@ export const corporateIncludes = [
 export const fleetCategories = [
   {
     key: "fleet.categories.sedan",
+    availabilityKey: "fleet.sedan",
     icon: "sedan",
     seats: "4",
     luggage: "2",
@@ -186,6 +191,7 @@ export const fleetCategories = [
   },
   {
     key: "fleet.categories.suv",
+    availabilityKey: "fleet.suv",
     icon: "suv",
     seats: "6",
     luggage: "3",
@@ -193,6 +199,7 @@ export const fleetCategories = [
   },
   {
     key: "fleet.categories.muv",
+    availabilityKey: "fleet.muv",
     icon: "muv",
     seats: "7",
     luggage: "3",
@@ -200,6 +207,7 @@ export const fleetCategories = [
   },
   {
     key: "fleet.categories.tempoTraveller",
+    availabilityKey: "fleet.tempo",
     icon: "tempo",
     seats: "9–12",
     luggage: "4",
@@ -207,6 +215,7 @@ export const fleetCategories = [
   },
   {
     key: "fleet.categories.miniBus",
+    availabilityKey: "fleet.miniBus",
     icon: "miniBus",
     seats: "16–25",
     luggage: "6",
@@ -214,6 +223,7 @@ export const fleetCategories = [
   },
   {
     key: "fleet.categories.luxuryBus",
+    availabilityKey: "fleet.luxuryBus",
     icon: "luxuryBus",
     seats: "30–45",
     luggage: "10",

@@ -26,6 +26,14 @@
     "retry": "फिर से प्रयास करें",
     "home": "होम पर लौटें"
   },
+  "availability": {
+    "label": "लाइव उपलब्धता",
+    "status": {
+      "AVAILABLE": "अभी उपलब्ध",
+      "LIMITED": "सीमित उपलब्धता",
+      "UNAVAILABLE": "फिलहाल उपलब्ध नहीं"
+    }
+  },
   "nav": {
     "home": "होम",
     "taxiServices": "टैक्सी सेवाएँ",

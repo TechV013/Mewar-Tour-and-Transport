@@ -58,3 +58,57 @@ model EnquiryEvent {
 
   @@index([enquiryId, createdAt])
 }
+
+enum AvailabilityStatus {
+  ON_REQUEST
+  AVAILABLE
+  LIMITED
+  UNAVAILABLE
+}
+
+enum AvailabilityKind {
+  FLEET
+  SERVICE
+}
+
+/// Live availability published by the operations team for one fleet category
+/// or service. `key` is a stable identifier from the availability catalogue.
+model AvailabilityResource {
+  id        String             @id @default(cuid())
+  key       String             @unique
+  kind      AvailabilityKind
+  label     String
+  status    AvailabilityStatus @default(ON_REQUEST)
+  noteEn    String?
+  noteHi    String?
+  updatedBy String?
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  @@index([kind])
+}
+
+/// Singleton row holding the revision counter. Every publish increments it,
+/// which lets the live stream detect a change with one cheap query.
+model AvailabilityState {
+  id        String   @id @default("global")
+  revision  Int      @default(0)
+  updatedAt DateTime @updatedAt
+}
+
+/// Audit trail of every availability publish, so the operations team can see
+/// when and by whom a status was last changed.
+model AvailabilityEvent {
+  id         String             @id @default(cuid())
+  key        String
+  kind       AvailabilityKind
+  fromStatus AvailabilityStatus?
+  toStatus   AvailabilityStatus
+  noteEn     String?
+  noteHi     String?
+  actor      String             @default("admin")
+  createdAt  DateTime           @default(now())
+
+  @@index([key, createdAt])
+  @@index([createdAt])
+}

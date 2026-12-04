@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { ArrowRight, Luggage, Users } from "lucide-react";
+import { AvailabilityBadge } from "@/components/availability/availability-badge";
 import { AppButton } from "@/components/shared/app-button";
 import { MediaFrame } from "@/components/shared/media-frame";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -40,7 +41,10 @@ export function FleetShowcase() {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
               <TileBody className="p-5">
-                <TileTitle>{t(vehicle.key)}</TileTitle>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <TileTitle>{t(vehicle.key)}</TileTitle>
+                  <AvailabilityBadge resourceKey={vehicle.availabilityKey} />
+                </div>
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs text-navy/65">
                   <span className="inline-flex items-center gap-1.5">
                     <Users className="size-3.5 text-gold" aria-hidden="true" />

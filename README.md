@@ -47,6 +47,40 @@ Vercel-ready: `vercel.json`, Node 24 (`.nvmrc` / `engines`) and a GitHub Actions
 - `ENQUIRY_DATA_FILE` overrides the fallback path.
 - The public API is rate-limited in-process and revalidates all input, including a maximum payload size.
 
+### Live availability
+
+The operations team publishes the current status of each fleet category and
+service from `/admin/availability`. Visitors see the result live on the fleet
+showcase, the services grid and `/our-fleet`.
+
+| Status | What visitors see |
+| --- | --- |
+| `On request` | Nothing. The site keeps its existing "confirmed on enquiry" wording rather than making an unverified claim. |
+| `Available` | An "Available now" badge. |
+| `Limited` | A "Limited availability" badge. |
+| `Unavailable` | A "Currently unavailable" badge. |
+
+How it works:
+
+- `GET /api/availability` returns the current snapshot as JSON. It is publicly
+  readable and short-lived cached.
+- `GET /api/availability/stream` is a Server-Sent Events stream. SSE is used
+  instead of WebSockets because the site runs on Vercel serverless functions,
+  which cannot hold a WebSocket upgrade. The browser reconnects automatically;
+  if the stream cannot be established the client falls back to polling.
+- `PATCH /api/admin/availability` publishes a status. It requires an admin
+  session and writes an audit record.
+- Every publish increments a revision counter, so a quiet site costs one cheap
+  indexed read per interval rather than a full snapshot per visitor.
+
+Storage follows the same rule as enquiries: Neon/Postgres via Prisma when
+`DATABASE_URL` is set, otherwise `.data/availability.json` for local
+development. `AVAILABILITY_DATA_FILE` overrides the fallback path.
+
+Status keys are stable identifiers (`fleet.sedan`, `service.taxi`, …) defined
+in `src/lib/availability/catalogue.ts`. Never rename or reuse a key: the
+stored status would be orphaned.
+
 ### Admin access
 
 Set `ADMIN_TOKEN` to a long random value and sign in at `/admin/login`. The token is compared in constant time and exchanged for an httpOnly, signed cookie that expires after eight hours. `ADMIN_SESSION_SECRET` is optional; when omitted it is derived from `ADMIN_TOKEN`. Set it explicitly if you want to invalidate all sessions by rotating only the session secret. Cookies are `Secure` in production; only set `ADMIN_COOKIE_SECURE=false` for local production-mode testing over plain HTTP.
@@ -88,9 +122,11 @@ Delivery is best-effort with a five-second timeout. A failing webhook never bloc
 `npm test` builds the app, starts a temporary production server on port 3100 and
 an in-process webhook receiver, then runs `node --test`. It checks env
 validation, health, enquiry persistence, signed webhook delivery, rate limiting,
-admin protection and login, runtime sitemap/robots URLs, and EN/HI rendering. Test
-data is written to a temporary file outside the repo and removed afterwards.
-Set `MTT_TEST_PORT` to use a different port if 3100 is occupied.
+admin protection and login, runtime sitemap/robots URLs, EN/HI rendering, the
+availability snapshot and publish API, the SSE stream, and the availability
+admin console. Test data is written to a temporary file outside the repo and
+removed afterwards. Set `MTT_TEST_PORT` to use a different port if 3100 is
+occupied.
 
 ### Health, logging and deployment
 

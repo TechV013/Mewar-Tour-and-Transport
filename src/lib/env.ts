@@ -30,6 +30,10 @@ export function getDataFile(): string | undefined {
   return read("ENQUIRY_DATA_FILE");
 }
 
+export function getAvailabilityDataFile(): string | undefined {
+  return read("AVAILABILITY_DATA_FILE");
+}
+
 export function getAdminToken(): string | null {
   return read("ADMIN_TOKEN") ?? null;
 }

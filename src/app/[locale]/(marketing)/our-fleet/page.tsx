@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { Luggage, Users } from "lucide-react";
+import { AvailabilityBadge } from "@/components/availability/availability-badge";
 import { AppButton } from "@/components/shared/app-button";
 import { MediaFrame } from "@/components/shared/media-frame";
 import { PageHero } from "@/components/shared/page-hero";
@@ -70,7 +71,10 @@ function FleetContent() {
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 />
                 <TileBody className="p-5">
-                  <TileTitle>{t(item.key)}</TileTitle>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <TileTitle>{t(item.key)}</TileTitle>
+                    <AvailabilityBadge resourceKey={item.availabilityKey} />
+                  </div>
                   <TileText className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-navy/70">
                     <span className="inline-flex items-center gap-1.5">
                       <Users className="size-3.5 text-gold" aria-hidden="true" />

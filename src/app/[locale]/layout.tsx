@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
+import { AvailabilityProvider } from "@/components/availability/availability-provider";
 import "../globals.css";
 
 const manrope = Manrope({
@@ -87,7 +88,7 @@ export default async function LocaleLayout({
     >
       <body>
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <AvailabilityProvider>{children}</AvailabilityProvider>
         </NextIntlClientProvider>
       </body>
     </html>

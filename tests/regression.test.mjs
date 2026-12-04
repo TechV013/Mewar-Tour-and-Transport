@@ -19,6 +19,13 @@ const adminToken = "test-admin-token-1234567890";
 const webhookSecret = "test-webhook-secret-123456";
 const siteUrl = "https://mtt-test.example";
 const dataFile = path.join(os.tmpdir(), `mtt-regression-${process.pid}.json`);
+const availabilityFile = path.join(
+  os.tmpdir(),
+  `mtt-availability-${process.pid}.json`,
+);
+
+/** @type {string | undefined} */
+let adminCookie;
 
 /** @type {{ raw: string, signature: string | undefined }[]} */
 const webhookRequests = [];
@@ -75,9 +82,11 @@ before(async () => {
     env: {
       ...process.env,
       NODE_ENV: "production",
+      DATABASE_URL: "",
       ADMIN_TOKEN: adminToken,
       ADMIN_COOKIE_SECURE: "false",
       ENQUIRY_DATA_FILE: dataFile,
+      AVAILABILITY_DATA_FILE: availabilityFile,
       ENQUIRY_WEBHOOK_URL: `http://127.0.0.1:${webhookPort}/hook`,
       ENQUIRY_WEBHOOK_SECRET: webhookSecret,
       NEXT_PUBLIC_SITE_URL: siteUrl,
@@ -109,6 +118,7 @@ after(async () => {
     await new Promise((resolve) => webhookServer.close(resolve));
   }
   await rm(dataFile, { force: true });
+  await rm(availabilityFile, { force: true });
 });
 
 test("env validation catches invalid values and keeps empty optionals unset", () => {
@@ -241,6 +251,7 @@ test("admin access is protected and token login establishes a session", async ()
   assert.ok([302, 303, 307].includes(login.status));
   const cookie = login.headers.get("set-cookie")?.split(";")[0] ?? "";
   assert.match(cookie, /^mtt_admin=/);
+  adminCookie = cookie;
 
   const dashboard = await fetch(`${baseUrl}/admin`, {
     headers: { cookie },
@@ -264,4 +275,120 @@ test("metadata routes use the configured origin and pages localize correctly", a
     assert.match(html, /<h1/);
     assert.ok(!html.includes("pages.taxi.includes"));
   }
+});
+
+test("availability snapshot starts unpublished and publishes through the admin API", async () => {
+  const snapshot = await fetch(`${baseUrl}/api/availability`);
+  assert.equal(snapshot.status, 200);
+  assert.match(snapshot.headers.get("content-type") ?? "", /application\/json/);
+
+  const initial = await snapshot.json();
+  assert.equal(typeof initial.revision, "string");
+  assert.ok(Array.isArray(initial.resources));
+  assert.ok(initial.resources.length > 0);
+  for (const resource of initial.resources) {
+    assert.equal(resource.status, "ON_REQUEST");
+    assert.equal(resource.noteEn, null);
+    assert.equal(resource.noteHi, null);
+  }
+  assert.ok(initial.resources.some((item) => item.key === "fleet.sedan"));
+  assert.ok(initial.resources.some((item) => item.key === "service.taxi"));
+
+  const anonymous = await fetch(`${baseUrl}/api/admin/availability`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ key: "fleet.sedan", status: "AVAILABLE" }),
+  });
+  assert.equal(anonymous.status, 401);
+
+  const published = await fetch(`${baseUrl}/api/admin/availability`, {
+    method: "PATCH",
+    headers: {
+      "content-type": "application/json",
+      cookie: adminCookie ?? "",
+    },
+    body: JSON.stringify({
+      key: "fleet.sedan",
+      status: "AVAILABLE",
+      noteEn: "Two vehicles available",
+      noteHi: "दो वाहन उपलब्ध",
+    }),
+  });
+  assert.equal(published.status, 200);
+  const publishedBody = await published.json();
+  assert.equal(publishedBody.resource.status, "AVAILABLE");
+  assert.equal(publishedBody.resource.noteEn, "Two vehicles available");
+  assert.equal(publishedBody.resource.noteHi, "दो वाहन उपलब्ध");
+
+  const updated = await (await fetch(`${baseUrl}/api/availability`)).json();
+  assert.notEqual(updated.revision, initial.revision);
+  const sedan = updated.resources.find((item) => item.key === "fleet.sedan");
+  assert.equal(sedan.status, "AVAILABLE");
+  assert.equal(sedan.noteHi, "दो वाहन उपलब्ध");
+
+  const unknown = await fetch(`${baseUrl}/api/admin/availability`, {
+    method: "PATCH",
+    headers: {
+      "content-type": "application/json",
+      cookie: adminCookie ?? "",
+    },
+    body: JSON.stringify({ key: "fleet.not-a-resource", status: "AVAILABLE" }),
+  });
+  assert.equal(unknown.status, 404);
+
+  const invalid = await fetch(`${baseUrl}/api/admin/availability`, {
+    method: "PATCH",
+    headers: {
+      "content-type": "application/json",
+      cookie: adminCookie ?? "",
+    },
+    body: JSON.stringify({ key: "fleet.sedan", status: "MAYBE" }),
+  });
+  assert.equal(invalid.status, 422);
+});
+
+test("availability stream pushes a snapshot over server-sent events", async () => {
+  const controller = new AbortController();
+  const response = await fetch(`${baseUrl}/api/availability/stream`, {
+    signal: controller.signal,
+  });
+  assert.equal(response.status, 200);
+  assert.match(
+    response.headers.get("content-type") ?? "",
+    /text\/event-stream/,
+  );
+
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+
+  while (!buffer.includes("event: availability")) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+  }
+  controller.abort();
+
+  assert.match(buffer, /event: availability/);
+  assert.match(buffer, /"revision"/);
+  assert.match(buffer, /fleet\.sedan/);
+});
+
+test("the availability admin console renders the published status and audit trail", async () => {
+  const anonymous = await fetch(`${baseUrl}/admin/availability`, {
+    redirect: "manual",
+  });
+  assert.equal(anonymous.status, 307);
+  assert.match(anonymous.headers.get("location") ?? "", /\/admin\/login/);
+
+  const page = await fetch(`${baseUrl}/admin/availability`, {
+    headers: { cookie: adminCookie ?? "" },
+  });
+  assert.equal(page.status, 200);
+  const html = await page.text();
+  assert.match(html, /service availability/);
+  assert.match(html, /fleet\.sedan/);
+  assert.match(html, /AVAILABLE/);
+  assert.match(html, /Recent publishes/);
+  assert.match(html, /Two vehicles available/);
 });

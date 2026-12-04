@@ -39,6 +39,7 @@ not in the repository.
 | `ENQUIRY_WEBHOOK_URL` | No | HTTPS endpoint notified after each stored enquiry. |
 | `ENQUIRY_WEBHOOK_SECRET` | Recommended with webhook | Receivers verify `x-mtt-signature`. |
 | `ENQUIRY_DATA_FILE` | No | Overrides the JSON fallback path. Use only for local development. |
+| `AVAILABILITY_DATA_FILE` | No | Overrides the availability JSON fallback path. Use only for local development. |
 | `NEXT_PUBLIC_HERO_IMAGE` | No | Root-relative path or absolute image URL. Empty uses the branded SVG fallback. |
 | `NEXT_PUBLIC_BUSINESS_*` | No | Owner-verified contact details. Empty values are hidden in the UI by design. |
 | `NEXT_PUBLIC_INSTAGRAM_URL`, `NEXT_PUBLIC_FACEBOOK_URL`, `NEXT_PUBLIC_LINKEDIN_URL` | No | Social links; empty values are hidden. |
@@ -69,11 +70,30 @@ runtime selected from `engines.node`.
 
    `db:push` is a one-time schema setup, not a build step. Re-run it only after
    schema changes.
+
+   Neon exposes two connection strings. Use the **pooled** URL for the running
+   app (`ep-…-pooler.…`) and the **direct** URL for migrations and `db:push`
+   (`ep-….neon.tech`). Migrations should not go through the pooler.
 5. Deploy with `git push` to the connected branch (or the Vercel **Deploy**
    button). Every push gets a preview deployment when GitHub is connected.
 6. Open `/api/health` on the deployment. It must return `200` and `"status": "ok"`.
    A `503` with a `DATABASE_URL` warning means the variable was not applied to
    that environment.
+
+### Live availability on Vercel
+
+The availability feature uses Server-Sent Events rather than WebSockets,
+because Vercel serverless functions cannot hold a WebSocket upgrade. The
+stream route is configured with `maxDuration = 60`; the browser's
+`EventSource` reconnects automatically when the function ends, and the client
+falls back to polling `/api/availability` if the stream cannot be established.
+
+No extra Vercel configuration is needed. The only requirement is that
+`DATABASE_URL` points at the same Neon database the schema was pushed to.
+
+If the availability snapshot endpoint returns `503`, the database is not
+reachable from the deployed function. Check that `DATABASE_URL` is set for the
+environment you are testing and that the Neon branch is not suspended.
 
 ### Continuous integration
 
@@ -149,8 +169,11 @@ does not blank the whole site.
 4. Submit a test enquiry from `/en/taxi-services`; confirm a `MTT-XXXXXX` reference.
 5. Confirm the enquiry appears in `/admin` and in Neon.
 6. Sign in to `/admin`, update status and add a payment link; verify it persists.
-7. Check `/hi` pages for translated headings and no raw `pages.*` keys.
-8. Check browser console for errors and both locales for horizontal overflow.
+7. Sign in to `/admin/availability`, publish `Available` for one fleet
+   category, and confirm the badge appears on `/en/our-fleet` without a
+   reload.
+8. Check `/hi` pages for translated headings and no raw `pages.*` keys.
+9. Check browser console for errors and both locales for horizontal overflow.
 
 ## Rollback
 

@@ -26,6 +26,14 @@
     "retry": "Try again",
     "home": "Back to home"
   },
+  "availability": {
+    "label": "Live availability",
+    "status": {
+      "AVAILABLE": "Available now",
+      "LIMITED": "Limited availability",
+      "UNAVAILABLE": "Currently unavailable"
+    }
+  },
   "nav": {
     "home": "Home",
     "taxiServices": "Taxi Services",

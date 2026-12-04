@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { ArrowUpRight } from "lucide-react";
+import { AvailabilityBadge } from "@/components/availability/availability-badge";
 import { MediaFrame } from "@/components/shared/media-frame";
 import { SectionHeading } from "@/components/shared/section-heading";
 import {
@@ -39,7 +40,10 @@ export function ServicesGrid() {
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               />
               <TileBody className="p-6 sm:p-7">
-                <TileTitle>{t(item.titleKey)}</TileTitle>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <TileTitle>{t(item.titleKey)}</TileTitle>
+                  <AvailabilityBadge resourceKey={item.availabilityKey} />
+                </div>
                 <TileText className="mt-3 flex-1">{t(item.descriptionKey)}</TileText>
                 <TileFooter className="pt-6">
                   <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy group-hover:text-[#9a7838]">
