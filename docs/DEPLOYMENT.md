@@ -60,20 +60,36 @@ runtime selected from `engines.node`.
 2. Import the repository into Vercel. The preset is detected automatically; no
    build settings need changing.
 3. Add every variable from the table above under **Project Settings → Environment Variables** for the environments you deploy (Production, and Preview if you want preview enquiries to persist). Use the pooled Neon URL for `DATABASE_URL`.
-4. Push the Prisma schema once against the database. Do this locally with the
-   production URL in the environment, or through a one-off Vercel CLI session:
+4. Push the Prisma schema once against the database.
 
    ```bash
-   vercel env pull .env.local
+   # Use Neon's DIRECT connection string, not the pooled one.
+   set DATABASE_URL="postgresql://user:password@ep-xxxx.region.aws.neon.tech/neondb?sslmode=require"
    npm run db:push
    ```
 
    `db:push` is a one-time schema setup, not a build step. Re-run it only after
    schema changes.
 
+   **If `DATABASE_URL` is marked *Sensitive* in Vercel**, `vercel env pull`
+   cannot read it back — the CLI writes the literal placeholder
+   `[SENSITIVE]` into the file and the push fails with a confusing connection
+   error. This is expected, not a bug. Get the connection string from the Neon
+   dashboard instead (**Connection Details → Direct connection**) and set it in
+   your shell for the duration of the command, as above.
+
    Neon exposes two connection strings. Use the **pooled** URL for the running
    app (`ep-…-pooler.…`) and the **direct** URL for migrations and `db:push`
    (`ep-….neon.tech`). Migrations should not go through the pooler.
+
+   Verify the schema actually landed. `/api/health` only runs `SELECT 1`, so a
+   healthy response does **not** prove the tables exist:
+
+   ```bash
+   curl -s https://your-site.vercel.app/api/availability | head -c 200
+   # {"revision":"0","resources":[...]}   <- tables exist
+   # {"error":{"code":"UNAVAILABLE",...}} <- schema was never pushed
+   ```
 5. Deploy with `git push` to the connected branch (or the Vercel **Deploy**
    button). Every push gets a preview deployment when GitHub is connected.
 6. Open `/api/health` on the deployment. It must return `200` and `"status": "ok"`.
@@ -92,8 +108,11 @@ No extra Vercel configuration is needed. The only requirement is that
 `DATABASE_URL` points at the same Neon database the schema was pushed to.
 
 If the availability snapshot endpoint returns `503`, the database is not
-reachable from the deployed function. Check that `DATABASE_URL` is set for the
-environment you are testing and that the Neon branch is not suspended.
+reachable from the deployed function **or the schema was never pushed to it**.
+Check both: `DATABASE_URL` must be set for the environment you are testing, the
+Neon branch must not be suspended, and `npm run db:push` must have been run
+against that same database. The admin dashboard shows *"The dashboard could not
+be loaded"* when the `Enquiry` table is missing, for the same reason.
 
 ### Continuous integration
 

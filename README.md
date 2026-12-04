@@ -42,7 +42,7 @@ Vercel-ready: `vercel.json`, Node 24 (`.nvmrc` / `engines`) and a GitHub Actions
 
 ### Persistence
 
-- With `DATABASE_URL` set (Neon/Postgres), enquiries are stored with Prisma. Run `npm run db:push` once against a new database.
+- With `DATABASE_URL` set (Neon/Postgres), enquiries are stored with Prisma. Run `npm run db:push` once against a new database, using Neon's **direct** URL (see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md#step-4-push-the-prisma-schema-once)).
 - Without `DATABASE_URL`, enquiries are written to `.data/enquiries.json`. This is a local development fallback only; serverless filesystems are ephemeral.
 - `ENQUIRY_DATA_FILE` overrides the fallback path.
 - The public API is rate-limited in-process and revalidates all input, including a maximum payload size.
